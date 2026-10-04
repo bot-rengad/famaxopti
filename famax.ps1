@@ -6,6 +6,9 @@
 
 $ExeUrl = "https://github.com/bot-rengad/famaxopti/releases/latest/download/FaMaxOpti-Portable.exe"
 $LauncherUrl = "https://raw.githubusercontent.com/bot-rengad/famaxopti/main/famax.ps1"
+# A INCREMENTER A CHAQUE RELEASE : force le re-telechargement chez les
+# clients qui ont encore l'ancien exe en cache (%TEMP%\FaMaxOpti, 7 jours).
+$AppVersion = "4.6.0"
 
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -53,11 +56,20 @@ $dir = "$env:TEMP\FaMaxOpti"
 $exe = "$dir\FaMaxOpti-Portable.exe"
 if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir | Out-Null }
 
-# 3. Telecharge si absent (cache 7 jours pour aller vite chez le client suivant)
+# 3. Telecharge si absent / version differente (cache 7 jours pour aller vite)
 $needDownload = $true
+$verFile = "$dir\version.txt"
 if (Test-Path -LiteralPath $exe) {
     $age = (Get-Date) - (Get-Item -LiteralPath $exe).LastWriteTime
-    if ($age.TotalDays -lt 7) { $needDownload = $false }
+    if ($age.TotalDays -lt 7) {
+        try {
+            if ((Get-Content -LiteralPath $verFile -Raw -ErrorAction Stop).Trim() -eq $AppVersion) {
+                $needDownload = $false
+            }
+        } catch {
+            # pas de marqueur de version -> re-telecharge
+        }
+    }
 }
 if ($needDownload) {
     Write-Host "Telechargement FaMaxOpti (83 Mo)..." -ForegroundColor Cyan
@@ -67,6 +79,8 @@ if ($needDownload) {
     Move-Item -LiteralPath "$exe.tmp" -Destination $exe -Force
     # debloque l'exe (sinon SmartScreen peut le bloquer en silence)
     Unblock-File -Path $exe -ErrorAction SilentlyContinue
+    # marqueur de version pour le cache
+    Set-Content -LiteralPath $verFile -Value $AppVersion -NoNewline -Force
     Write-Host "Telecharge OK." -ForegroundColor Green
 } else {
     Write-Host "FaMaxOpti deja en cache, lancement direct." -ForegroundColor Green
