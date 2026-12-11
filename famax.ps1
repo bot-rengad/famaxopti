@@ -8,7 +8,7 @@ $ExeUrl = "https://github.com/bot-rengad/famaxopti/releases/latest/download/FaMa
 $LauncherUrl = "https://raw.githubusercontent.com/bot-rengad/famaxopti/main/famax.ps1"
 # A INCREMENTER A CHAQUE RELEASE : force le re-telechargement chez les
 # clients qui ont encore l'ancien exe en cache (%TEMP%\FaMaxOpti, 7 jours).
-$AppVersion = "4.6.0"
+$AppVersion = "4.7.0"
 
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
