@@ -8,7 +8,7 @@ $ExeUrl = "https://github.com/bot-rengad/famaxopti/releases/latest/download/FaMa
 $LauncherUrl = "https://raw.githubusercontent.com/bot-rengad/famaxopti/main/famax.ps1"
 # A INCREMENTER A CHAQUE RELEASE : force le re-telechargement chez les
 # clients qui ont encore l'ancien exe en cache (%TEMP%\FaMaxOpti, 7 jours).
-$AppVersion = "5.0.0"
+$AppVersion = "5.0.1"
 
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -37,7 +37,7 @@ FFFFFFFFFFF              MMMMMMMM               MMMMMMMM    x:::::x  x:::::x
                                                           xxxxxxx      xxxxxxx
 '@
 Write-Host $banner -ForegroundColor Red
-Write-Host "  FaMaxOpti v5.0.0 - Optimisation PC & Fortnite" -ForegroundColor White
+Write-Host "  FaMaxOpti v$AppVersion - Optimisation PC & Fortnite" -ForegroundColor White
 Write-Host "  discord.gg/fmx" -ForegroundColor DarkGray
 Write-Host ""
 
