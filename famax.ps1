@@ -8,7 +8,7 @@ $ExeUrl = "https://github.com/bot-rengad/famaxopti/releases/latest/download/FaMa
 $LauncherUrl = "https://raw.githubusercontent.com/bot-rengad/famaxopti/main/famax.ps1"
 # A INCREMENTER A CHAQUE RELEASE : force le re-telechargement chez les
 # clients qui ont encore l'ancien exe en cache (%TEMP%\FaMaxOpti, 7 jours).
-$AppVersion = "4.7.0"
+$AppVersion = "5.0.0"
 
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -37,7 +37,7 @@ FFFFFFFFFFF              MMMMMMMM               MMMMMMMM    x:::::x  x:::::x
                                                           xxxxxxx      xxxxxxx
 '@
 Write-Host $banner -ForegroundColor Red
-Write-Host "  FaMaxOpti - Panel d'optimisation" -ForegroundColor White
+Write-Host "  FaMaxOpti v5.0.0 - Optimisation PC & Fortnite" -ForegroundColor White
 Write-Host "  discord.gg/fmx" -ForegroundColor DarkGray
 Write-Host ""
 
@@ -72,7 +72,7 @@ if (Test-Path -LiteralPath $exe) {
     }
 }
 if ($needDownload) {
-    Write-Host "Telechargement FaMaxOpti (83 Mo)..." -ForegroundColor Cyan
+    Write-Host "Telechargement FaMaxOpti v$AppVersion (~14 Mo)..." -ForegroundColor Cyan
     # barre de progression rapide
     $ProgressPreference = "SilentlyContinue"
     Invoke-WebRequest -Uri $ExeUrl -OutFile "$exe.tmp" -UseBasicParsing
@@ -86,10 +86,10 @@ if ($needDownload) {
     Write-Host "FaMaxOpti deja en cache, lancement direct." -ForegroundColor Green
 }
 
-# 4. Lance le panel (l'exe demande deja admin via son manifeste)
-Write-Host "Ouverture du panel FaMaxOpti..." -ForegroundColor Cyan
+# 4. Lance FaMaxOpti (l'exe demande deja admin via son manifeste)
+Write-Host "Ouverture de FaMaxOpti..." -ForegroundColor Cyan
 Start-Process -FilePath $exe
-Write-Host "Panel lance. Tu peux fermer cette fenetre." -ForegroundColor Green
+Write-Host "FaMaxOpti lance. Tu peux fermer cette fenetre." -ForegroundColor Green
 
 } catch {
     Write-Host ""
